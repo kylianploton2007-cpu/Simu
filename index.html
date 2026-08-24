@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulation de phishing</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .box {
+      width: 340px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+    }
+
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 7px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #111;
+      color: white;
+      cursor: pointer;
+    }
+
+    #result {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #fff3cd;
+      color: #664d03;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>Connexion</h1>
+
+    <form id="login">
+      <input type="text" placeholder="Adresse e-mail" required>
+      <input type="password" placeholder="Mot de passe" required>
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <div id="result">
+      ⚠️ <strong>Simulation de phishing</strong><br><br>
+      Cette page était uniquement une démonstration.
+      Aucune information saisie n'a été envoyée ou enregistrée.
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("login").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Aucune donnée n'est récupérée, envoyée ou enregistrée.
+      this.style.display = "none";
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+</body>
+</html>
